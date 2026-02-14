@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Our Love Map</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        body { margin: 0; padding: 0; }
+        #map { position: absolute; top: 0; bottom: 0; width: 100%; }
+        .popup-content { text-align: center; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .popup-content b { color: #e91e63; font-size: 16px; }
+    </style>
+</head>
+<body>
+
+    <div id="map"></div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        // 1. Setup the Map centered in Bangalore
+        var map = L.map('map').setView([12.91, 77.60], 12);
+
+        // 2. Add a pretty Map Style
+        L.tileLayer('https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap'
+        }).addTo(map);
+
+        // 3. Your Romantic Landmarks
+        
+        // School (Updated)
+        L.marker([12.81406535861886, 77.58701492191595]).addTo(map)
+            .bindPopup("<div class='popup-content'><b>🏫 School</b><br>Where we met in 11th Grade!</div>");
+
+        // Cat Cafe
+        L.marker([12.922223623097095, 77.59103608061213]).addTo(map)
+            .bindPopup("<div class='popup-content'><b>🐱 Cat Cafe</b><br>Our legendary first date!</div>");
+
+        // The Bench
+        L.marker([12.902436989761735, 77.60434530990875]).addTo(map)
+            .bindPopup("<div class='popup-content'><b>💋 The Bench</b><br>Our first kiss! ❤️</div>");
+
+        // Tuition
+        L.marker([12.891732322742019, 77.59505035262079]).addTo(map)
+            .bindPopup("<div class='popup-content'><b>📚 Tuition</b><br>Joined only because he was there! 😉</div>");
+
+        // Truffles
+        L.marker([12.972094418290464, 77.60085960844576]).addTo(map)
+            .bindPopup("<div class='popup-content'><b>🍔 Truffles</b><br>Church Street favorites!</div>");
+
+        // His Home
+        L.marker([12.856463027578764, 77.59609824679666]).addTo(map)
+            .bindPopup("<div class='popup-content'><b>🏡 His Home</b><br>Where his mom loves me hehe! 😊</div>");
+
+        // Aquarium
+        L.marker([13.006750309017162, 77.59220054097624]).addTo(map)
+            .bindPopup("<div class='popup-content'><b>🦈 Aquarium</b><br>Saw the lemon shark here!</div>");
+
+        // Empire Restaurant
+        L.marker([12.975613839974988, 77.60278573728117]).addTo(map)
+            .bindPopup("<div class='popup-content'><b>🍗 Empire Restaurant</b><br>Church Street - good food!</div>")
+            .openPopup();
+            
+    </script>
+</body>
+</html>
